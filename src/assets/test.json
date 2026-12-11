@@ -1,0 +1,16 @@
+{
+    "metadata": {
+        "name": "Test Name",
+        "card-layout-version": "0.0.0"
+    },
+    "data": [
+        {
+            "front": "This is the front of the card!",
+            "back": "Now we are on the back of the card!"
+        },
+        {
+            "front": "Another card's front...",
+            "back": "And here's the back!"
+        }
+    ]
+}
