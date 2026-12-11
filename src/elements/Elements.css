@@ -1,0 +1,23 @@
+.card {
+  padding: 1rem;
+  gap: 1rem;
+  width: 32rem;
+  height: 16rem;
+  place-content: center;
+  place-items: center;
+  
+  background: var(--accent-bg);
+  border-radius: 1rem;
+  color: var(--text-h);
+  font-size: xx-large;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+
+  @media (max-width: 1024px) {
+    width: 16rem;
+    height: 8rem;
+  }
+
+  &:hover {
+    transform: translateY(-3px) scale(1.03); /* Subtle lift and grow */
+  }
+}
