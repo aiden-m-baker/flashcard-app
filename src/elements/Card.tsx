@@ -11,7 +11,7 @@ interface CardProps {
 const ProjectCard: React.FC<CardProps> = ({id, dataFront, dataFrontIsPhoto, dataBack, dataBackIsPhoto}) => {
     return (
         <div className="card">
-            <p>ID = {id}</p>
+            <p>{dataFront}</p>
         </div>
     );
 };

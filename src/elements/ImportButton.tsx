@@ -1,21 +1,20 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
+import type { CardData } from '../App';
+import  { CARD_DATA_KEY } from '../App';
 import "../App.css"
 
-interface JsonFormat {
-  metadata: {
-    name: string,
-    cardLayoutVersion: string
-  },
-  data: {
-    front: string,
-    back: string
-  }[]
-}
+
 
 export default function ImportButton() {
-  const [jsonData, setJsonData] = useState<JsonFormat | null>(null);
+  const [jsonData, setJsonData] = useState<CardData | null>(null);
   const [error, setError] = useState<string>('');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => { 
+      if (!jsonData) return;
+      localStorage.setItem(CARD_DATA_KEY, JSON.stringify(jsonData));
+      window.dispatchEvent(new Event('local-storage-update'));
+    }, [jsonData]);
 
   // Trigger the hidden file input when the custom button is clicked
   const handleButtonClick = (): void => {
@@ -29,11 +28,11 @@ export default function ImportButton() {
 
     try {
       const text = await file.text();
-      const parsedData: JsonFormat = JSON.parse(text);
+      const parsedData: CardData = JSON.parse(text);
       setJsonData(parsedData);
       setError('');
-      console.log(parsedData);
-      console.log(jsonData);
+      //console.log(parsedData);
+      //console.log(jsonData);
     } 
     catch (err) {
       setError('Invalid JSON file. Please upload a properly formatted .json file. Error details: ' + err);
