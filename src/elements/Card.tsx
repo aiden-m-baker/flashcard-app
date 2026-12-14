@@ -12,13 +12,14 @@ interface CardProps {
 
 const ProjectCard: React.FC<CardProps> = (props) => {
   const [rotation, setRotation] = useState<number>(0);
+  console.log(rotation);
 
   return (
     <div className="cardWrapper" onClick={() => setRotation(rotation - 180)}>
       <motion.div
         className="card"
         whileHover={{ scale: 1.03 }}
-        animate={{ rotateY: rotation}}
+        animate={{ rotateX: rotation}}
         transition={{ duration: 0.45 }}
       >
         <p className="cardFront">{props.dataFront}</p>

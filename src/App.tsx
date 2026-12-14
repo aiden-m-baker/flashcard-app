@@ -27,9 +27,10 @@ export default function App() {
   const [currentCard, setCurrentCard] = useState<number>(0);
 
   useEffect(() => {
+    console.log();
     const handleCardDataUpdate = () => {
       const data: string | null = localStorage.getItem(CARD_DATA_KEY);
-      console.log(data);
+      //console.log(data);
       if (!data) {
         console.error("No data in Card Data");
         setCardData(DEFAULT_CARD_DATA);
@@ -50,7 +51,7 @@ export default function App() {
     }
 
     //prevents from going past the last card
-    if (currentCard === cardData.data.length - 1 && next){
+    if (currentCard === cardData.data.length - 1 && next) {
       setCurrentCard(0);
       return;
     }
@@ -63,8 +64,8 @@ export default function App() {
       <section id="card-section">
         <div id="card-holder">
           <Card
-            key={1}
-            id={1}
+            key={currentCard}
+            id={currentCard}
             dataFront={cardData.data[currentCard].front}
             dataBack={cardData.data[currentCard].back}
           />

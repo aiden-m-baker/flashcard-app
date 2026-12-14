@@ -31,6 +31,6 @@
 
 .cardBack {
   position:absolute;
-  transform: rotateY(180deg);
+  transform: rotateX(180deg);
   backface-visibility: hidden;
 }
