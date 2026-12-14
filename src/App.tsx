@@ -24,6 +24,7 @@ const DEFAULT_CARD_DATA: CardData = {
 
 export default function App() {
   const [cardData, setCardData] = useState<CardData>(DEFAULT_CARD_DATA);
+  const [currentCard, setCurrentCard] = useState<number>(0);
 
   useEffect(() => {
     const handleCardDataUpdate = () => {
@@ -39,17 +40,29 @@ export default function App() {
     handleCardDataUpdate();
     window.addEventListener('local-storage-update', handleCardDataUpdate);
   }, []);
+
+
+//function to move to the next or previous card
+const MoveCard = (next: boolean) => {
+  //prevent from going to negatives
+  if(currentCard === 0 && !next) return;
+
+  //prevents from going past the last card
+  if(currentCard === cardData.data.length - 1 && next) return;
+
+  next ? setCurrentCard(currentCard + 1) : setCurrentCard(currentCard - 1);
+}
   
 
   return (
     <>
       <section id="card-section">
         <div id="card-holder">
-          <Card key={1} id={1} dataFront={cardData.data[0].front} dataBack={cardData.data[0].back}></Card>
+          <Card key={1} id={1} dataFront={cardData.data[currentCard].front} dataFrontIsPhoto={false} dataBack={cardData.data[currentCard].back} dataBackIsPhoto={false} />
           <div id="card-controls">
-            <button className="button-default">Previous</button>
-            <p>1 / {cardData.data.length}</p>
-            <button className="button-default">Next</button>
+            <button className="button-default" onClick={() => MoveCard(false)}>Previous</button>
+            <p>{currentCard + 1} / {cardData.data.length}</p>
+            <button className="button-default" onClick={() => MoveCard(true)}>Next</button>
             <br />
             <button className="button-default">Shuffle</button>
           </div>
@@ -57,7 +70,7 @@ export default function App() {
       </section>
 
       <section id="deck-controls">
-        <ImportButton></ImportButton>
+        <ImportButton />
         <button className="button-default">Export</button>
       </section>
     </>
