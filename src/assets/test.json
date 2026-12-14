@@ -11,6 +11,10 @@
         {
             "front": "Another card's front...",
             "back": "And here's the back!"
+        },
+        {
+            "front": "YAAAAAAAAAAH",
+            "back": "NAAAAAAAAAAAAAAH"
         }
     ]
 }

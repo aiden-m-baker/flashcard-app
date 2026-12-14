@@ -44,10 +44,16 @@ export default function App() {
   //function to move to the next or previous card
   const MoveCard = (next: boolean) => {
     //prevent from going to negatives
-    if (currentCard === 0 && !next) return;
+    if (currentCard === 0 && !next) {
+      setCurrentCard(cardData.data.length - 1);
+      return;
+    }
 
     //prevents from going past the last card
-    if (currentCard === cardData.data.length - 1 && next) return;
+    if (currentCard === cardData.data.length - 1 && next){
+      setCurrentCard(0);
+      return;
+    }
 
     next ? setCurrentCard(currentCard + 1) : setCurrentCard(currentCard - 1);
   };
@@ -60,9 +66,7 @@ export default function App() {
             key={1}
             id={1}
             dataFront={cardData.data[currentCard].front}
-            dataFrontIsPhoto={false}
             dataBack={cardData.data[currentCard].back}
-            dataBackIsPhoto={false}
           />
           <div id="card-controls">
             <button className="button-default" onClick={() => MoveCard(false)}>
