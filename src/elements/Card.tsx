@@ -1,4 +1,5 @@
 import './Elements.css'
+import React, { useState } from 'react';
 
 interface CardProps { 
     id: number,
@@ -9,9 +10,11 @@ interface CardProps {
 }
 
 const ProjectCard: React.FC<CardProps> = ({id, dataFront, dataFrontIsPhoto, dataBack, dataBackIsPhoto}) => {
+    const [front, setFront] = useState<boolean>(true);
+
     return (
-        <div className="card">
-            <p>{dataFront}</p>
+        <div className="card" onClick={() => setFront(!front)}>
+            {front ? <p>{dataFront}</p> : <p>{dataBack}</p>}
         </div>
     );
 };
