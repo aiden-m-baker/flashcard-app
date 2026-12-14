@@ -24,7 +24,7 @@ const DEFAULT_CARD_DATA: CardData = {
 };
 
 export default function App() {
-  const [cardData] = useState<CardData>(DEFAULT_CARD_DATA);
+  const [cardData, setExportCards] = useState<CardData>(DEFAULT_CARD_DATA);
   const [currentCard, setCurrentCard] = useState<number>(0);
   const [shufflable, setCardData] = useState<CardData>(cardData);
 
@@ -38,6 +38,9 @@ export default function App() {
         setCardData(DEFAULT_CARD_DATA);
         return;
       }
+
+      //sets the exportable cards and never touches it again
+      setExportCards(JSON.parse(data));
       setCardData(JSON.parse(data));
     };
     handleCardDataUpdate();
