@@ -1,23 +1,36 @@
+.cardWrapper{
+  perspective: 1000px;
+}
+
 .card {
+  display:flex;
   padding: 1rem;
   gap: 1rem;
   width: 32rem;
   height: 16rem;
-  place-content: center;
-  place-items: center;
+  justify-content: center;
+  align-items: center;
   
   background: var(--accent-bg);
   border-radius: 1rem;
   color: var(--text-h);
   font-size: xx-large;
   transition: transform 0.25s ease, background-color 0.25s ease;
+  transform-style: preserve-3d;
 
   @media (max-width: 1024px) {
     width: 16rem;
     height: 8rem;
   }
+}
 
-  &:hover {
-    transform: translateY(-3px) scale(1.03); /* Subtle lift and grow */
-  }
+.cardFront {
+  position:absolute;
+  backface-visibility: hidden;
+}
+
+.cardBack {
+  position:absolute;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
 }
