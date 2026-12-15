@@ -2,8 +2,9 @@ import { useState, useEffect } from "react";
 import Card from "./elements/Card";
 import ImportButton from "./elements/ImportButton";
 import PulloutMenu from "./elements/PulloutMenu";
-import CardEditor from "./elements/CardEditor";
+import CardEditor from "./elements/Modal";
 import "./App.css";
+import Modal from "./elements/Modal";
 
 export const CARD_DATA_KEY: string = "card_data";
 export interface CardData {
@@ -96,7 +97,9 @@ export default function App() {
         </PulloutMenu>
       </section>
 
-      <CardEditor isOpen={isCardEditorOpen} onClose={() => setCardEditorOpenState(false)} />
+      <Modal isOpen={isCardEditorOpen} onClose={() => setCardEditorOpenState(false)}>
+        
+      </Modal>
     </>
   );
 }

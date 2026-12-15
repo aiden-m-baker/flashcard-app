@@ -1,11 +1,12 @@
 import { useRef, useEffect } from "react";
 
-interface CardEditorProps {
+interface ModalProps {
     isOpen: boolean;
     onClose: () => void;
+    children?: React.ReactNode;
 }
 
-const CardEditor: React.FC<CardEditorProps> = ({isOpen, onClose}) => {
+const Modal: React.FC<ModalProps> = ({isOpen, onClose, children}) => {
     const dialogRef = useRef<HTMLDialogElement>(null);
 
     useEffect(() => {
@@ -26,9 +27,9 @@ const CardEditor: React.FC<CardEditorProps> = ({isOpen, onClose}) => {
         onClick={(e) => {
             if (e.target === dialogRef.current) onClose();
         }}>
-            <h1>Hi</h1>
+            {children}
         </dialog>
     )
 }
 
-export default CardEditor;
+export default Modal;
