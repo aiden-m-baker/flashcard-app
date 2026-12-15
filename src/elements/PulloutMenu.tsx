@@ -1,7 +1,10 @@
-import { useState, useEffect } from "react";
-import ImportButton from "./ImportButton";
+import { useState } from "react";
 
-const PulloutMenu: React.FC = () => {
+interface MenuProps {
+    children: React.ReactNode;
+}
+
+const PulloutMenu: React.FC<MenuProps> = ({children}) => {
     const [isOpen, setIsOpen] = useState<boolean>(false);
 
     return (
@@ -11,9 +14,7 @@ const PulloutMenu: React.FC = () => {
             inert={!isOpen} 
             style={{display: isOpen ? 'block' : 'none'}}>
                 <div id="pulloutMenuList" onClick={() => setIsOpen(false)}>
-                    <ImportButton />
-                    <button onClick={() => console.log("Export Clicked")}>Export</button>
-                    <button onClick={() => console.log("Edit Clicked")}>Edit</button>
+                    {children}
                 </div>
             </div>
             <button

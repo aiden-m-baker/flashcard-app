@@ -45,7 +45,7 @@ const ImportButton: React.FC = () => {
   };
 
   return (
-    <div>
+    <>
       <button type="button" onClick={handleButtonClick}>
         Import{/*jsonData == null ? "Import" : "Parsing..."*/}
       </button>
@@ -56,7 +56,7 @@ const ImportButton: React.FC = () => {
         onChange={handleFileChange}
         style={{ display: 'none' }}
       />
-    </div>
+    </>
   );
 }
 

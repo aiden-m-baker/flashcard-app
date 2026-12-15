@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import Card from "./elements/Card";
+import ImportButton from "./elements/ImportButton";
 import PulloutMenu from "./elements/PulloutMenu";
+import CardEditor from "./elements/CardEditor";
 import "./App.css";
 
 export const CARD_DATA_KEY: string = "card_data";
@@ -25,6 +27,7 @@ const DEFAULT_CARD_DATA: CardData = {
 export default function App() {
   const [cardData, setCardData] = useState<CardData>(DEFAULT_CARD_DATA);
   const [currentCard, setCurrentCard] = useState<number>(0);
+  const [isCardEditorOpen, setCardEditorOpenState] = useState<boolean>(false);
 
   useEffect(() => {
     console.log();
@@ -86,8 +89,14 @@ export default function App() {
       </section>
 
       <section id="app-controls">
-        <PulloutMenu />
+        <PulloutMenu>
+          <ImportButton />
+          <button>Export</button>
+          <button onClick={() => setCardEditorOpenState(true)}>Edit</button>
+        </PulloutMenu>
       </section>
+
+      <CardEditor isOpen={isCardEditorOpen} onClose={() => setCardEditorOpenState(false)} />
     </>
   );
 }
