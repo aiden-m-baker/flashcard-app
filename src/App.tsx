@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import Card from "./elements/Card";
-import ImportButton from "./elements/ImportButton";
+import PulloutMenu from "./elements/PulloutMenu";
 import "./App.css";
 
 export const CARD_DATA_KEY: string = "card_data";
@@ -85,9 +85,8 @@ export default function App() {
         </div>
       </section>
 
-      <section id="deck-controls">
-        <ImportButton />
-        <button className="button-default">Export</button>
+      <section id="app-controls">
+        <PulloutMenu />
       </section>
     </>
   );

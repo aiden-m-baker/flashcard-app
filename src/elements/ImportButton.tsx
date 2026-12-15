@@ -5,7 +5,7 @@ import "../App.css"
 
 
 
-export default function ImportButton() {
+const ImportButton: React.FC = () => {
   const [jsonData, setJsonData] = useState<CardData | null>(null);
   const [error, setError] = useState<string>('');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -46,7 +46,7 @@ export default function ImportButton() {
 
   return (
     <div>
-      <button type="button" className="button-default" onClick={handleButtonClick}>
+      <button type="button" onClick={handleButtonClick}>
         Import{/*jsonData == null ? "Import" : "Parsing..."*/}
       </button>
 
@@ -59,3 +59,5 @@ export default function ImportButton() {
     </div>
   );
 }
+
+export default ImportButton;
