@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import type { CardData } from '../App';
 import  { CARD_DATA_KEY } from '../App';
 import "../App.css"

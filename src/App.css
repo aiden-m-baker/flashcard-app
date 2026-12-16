@@ -6,6 +6,18 @@ button {
   font-size: large;
 }
 
+dialog {
+  border: 0;
+  border-radius: 1rem;
+  padding: 1rem;
+  background: var(--code-bg);
+  box-shadow: 0 0 2rem rgba(0, 0, 0, 0.5);
+}
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(6px);
+}
+
 #card-section {
   display: flex;
   flex-direction: column;

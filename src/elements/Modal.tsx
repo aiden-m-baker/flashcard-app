@@ -1,12 +1,14 @@
 import { useRef, useEffect } from "react";
+import "../App.css"
 
 interface ModalProps {
+    name: string;
     isOpen: boolean;
     onClose: () => void;
     children?: React.ReactNode;
 }
 
-const Modal: React.FC<ModalProps> = ({isOpen, onClose, children}) => {
+const Modal: React.FC<ModalProps> = ({name, isOpen, onClose, children}) => {
     const dialogRef = useRef<HTMLDialogElement>(null);
 
     useEffect(() => {
@@ -24,10 +26,15 @@ const Modal: React.FC<ModalProps> = ({isOpen, onClose, children}) => {
         <dialog
         ref={dialogRef} 
         onClose={onClose}
-        onClick={(e) => {
-            if (e.target === dialogRef.current) onClose();
-        }}>
-            {children}
+        //onClick={(e) => { if (e.target === dialogRef.current) onClose(); }}
+        >
+            <div className='flex-column'>
+                <div style={{display: 'flex', flexDirection: 'row', gap: '1rem'}}>
+                    <h1>{name}</h1> 
+                    <button onClick={() => onClose()}>Close</button>
+                </div>
+                {isOpen && children}
+            </div>
         </dialog>
     )
 }
