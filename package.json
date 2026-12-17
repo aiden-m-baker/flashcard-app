@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "dexie": "^4.4.7",
+    "dexie-react-hooks": "^4.4.0",
     "file-saver": "^2.0.5",
     "jszip": "^3.10.2",
     "motion": "^15.0.2",
