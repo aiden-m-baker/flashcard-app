@@ -4,10 +4,10 @@ import "../App.css"
 
 interface CardEditorProps {
     cardData: CardData;
-    onSave: (data: CardData) => void;
+    setCardData: (data: CardData) => void;
 }
 
-const CardEditor: React.FC<CardEditorProps> = ({cardData, onSave}) => {
+const CardEditor: React.FC<CardEditorProps> = ({cardData, setCardData}) => {
     const [copyData, setData] = useState<CardData>(cardData);
     const [editorData, setEditorData] = useState<React.ReactNode>();
     
@@ -52,6 +52,20 @@ const CardEditor: React.FC<CardEditorProps> = ({cardData, onSave}) => {
         })
     };
 
+    const handleSave = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+        console.log(copyData);
+        for(let i = 0; i < copyData.data.length; i++){
+            if(copyData.data[i].front.trim() === '' || copyData.data[i].back.trim() === ''){
+                e.preventDefault();
+                const emptyWarning = document.getElementById("empty_warning");
+                if(emptyWarning) emptyWarning.innerText = "Can't save deck with empty cards";
+                return;
+            }
+        }
+
+        setCardData(copyData);
+    }
+
     useEffect(() => {
         setEditorData(() => {
             return (
@@ -86,8 +100,9 @@ const CardEditor: React.FC<CardEditorProps> = ({cardData, onSave}) => {
             <div>
                 {editorData}
             </div>
+            <p id="empty_warning" />
             <div id='cardEditor_FormSubmit' className='flex-row flex-none' style={{flexDirection: 'row-reverse', paddingBottom: '1rem'}}>
-                <button type='submit' onClick={() => onSave(copyData)}>Save Changes</button>
+                <button type='submit' onClick={(e) => handleSave(e)}>Save Changes</button>
             </div>
         </form>
         </>
