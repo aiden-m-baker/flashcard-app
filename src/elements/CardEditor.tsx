@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { CardData } from '../App';
 import "../App.css"
-import * as CardEditorUtils from './cardEditorUtils';
+import * as CardEditorUtils from '../helpers/cardEditorUtils';
 
 interface CardEditorProps {
     cardData: CardData;

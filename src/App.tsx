@@ -85,7 +85,7 @@ export default function App() {
       </section>
 
       <Modal name='Card Editor' isOpen={isCardEditorOpen} onClose={() => setCardEditorOpenState(false)}>
-        <CardEditor cardData={structuredClone(cardData)} setCardData={(newData: CardData) => {setCardData(newData)}} />
+        <CardEditor cardData={structuredClone(shufflable)} setCardData={(newData: CardData) => {setCardData(newData)}} />
       </Modal>
     </>
   );
