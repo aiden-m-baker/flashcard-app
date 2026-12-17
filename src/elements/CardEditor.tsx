@@ -1,30 +1,22 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import type { CardData } from '../App';
-import  { CARD_DATA_KEY, DEFAULT_CARD_DATA } from '../App';
 import "../App.css"
 
-const CardEditor: React.FC = () => {
-    const [cardData, setData] = useState<CardData>(DEFAULT_CARD_DATA)
-    
-    useEffect(() => {
-        //console.log("Card Editor opened!");
-        const data: string | null = localStorage.getItem(CARD_DATA_KEY);
-        if (!data) {
-            console.error("No data in Card Data");
-            setData(DEFAULT_CARD_DATA);
-            return;
-        }
-        setData(JSON.parse(data));
-    }, [])
+interface CardEditorProps {
+    cardData: CardData;
+}
 
+const CardEditor: React.FC<CardEditorProps> = ({cardData}) => {
+    const [copyData, setData] = useState<CardData>(cardData);
+    
     const handleDelete = (index: number) => {
         setData((prev) => {
             const newData = structuredClone(prev);
             newData.data = newData.data.filter((_, i) => i !== index);
-            //console.log(newData);
+            console.log(newData);
             return newData;
         });
-    }
+    };
 
     const handleAdd = () => {
         setData((prev) =>{
@@ -34,7 +26,7 @@ const CardEditor: React.FC = () => {
             //(newData)
             return newData;
         })
-    }
+    };
 // TODO change card data editing to fit forms functionality
     const handleChange = (e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLTextAreaElement>, index?: number) => {
         const cardPart: string = e.target.name;
@@ -58,7 +50,7 @@ const CardEditor: React.FC = () => {
             console.log(newData);
             return newData;
         })
-    }
+    };
 
     return (
         <>
@@ -71,7 +63,7 @@ const CardEditor: React.FC = () => {
                 <button type='button' onClick={() => handleAdd()}>Create Card</button>
             </div>
             <div id='cardEditor_ContentEditor' className='flex-column' style={{height: 'fit-content'}}>
-                {cardData?.data.map((cardVal, index) => (
+                {copyData?.data.map((cardVal, index) => (
                     <div key={'card_' + index} className='flex-column flex-none' style={{gap: '0.5rem', backgroundColor: 'var(--accent-bg)', padding: '0.5rem', borderRadius: '0.5rem'}}>
                         <div className='flex-row'>
                             <label htmlFor={'cardFront_' + index}>Front:</label>

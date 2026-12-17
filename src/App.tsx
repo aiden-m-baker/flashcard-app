@@ -97,7 +97,7 @@ export default function App() {
       </section>
 
       <Modal name='Card Editor' isOpen={isCardEditorOpen} onClose={() => setCardEditorOpenState(false)}>
-        <CardEditor />
+        <CardEditor cardData={cardData} />
       </Modal>
     </>
   );
