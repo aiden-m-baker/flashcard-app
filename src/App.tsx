@@ -5,6 +5,7 @@ import PulloutMenu from "./elements/PulloutMenu";
 import CardEditor from "./elements/CardEditor";
 import Modal from "./elements/Modal";
 import "./App.css";
+import * as AppUtil from "./helpers/AppUtil";
 
 export const CARD_DATA_KEY: string = "card_data";
 export interface CardData {
@@ -26,8 +27,9 @@ export const DEFAULT_CARD_DATA: CardData = {
 };
 
 export default function App() {
-  const [cardData, setCardData] = useState<CardData>(DEFAULT_CARD_DATA);
+  const [cardData, setExportCards] = useState<CardData>(DEFAULT_CARD_DATA);
   const [currentCard, setCurrentCard] = useState<number>(0);
+  const [shufflable, setCardData] = useState<CardData>(cardData);
   const [isCardEditorOpen, setCardEditorOpenState] = useState<boolean>(false);
 
   useEffect(() => {
@@ -39,28 +41,14 @@ export default function App() {
         setCardData(DEFAULT_CARD_DATA);
         return;
       }
+
+      //sets the exportable cards and never touches it again
+      setExportCards(JSON.parse(data));
       setCardData(JSON.parse(data));
     };
     handleCardDataUpdate();
     window.addEventListener("local-storage-update", handleCardDataUpdate);
   }, []);
-
-  //function to move to the next or previous card
-  const MoveCard = (next: boolean) => {
-    //prevent from going to negatives
-    if (currentCard === 0 && !next) {
-      setCurrentCard(cardData.data.length - 1);
-      return;
-    }
-
-    //prevents from going past the last card
-    if (currentCard === cardData.data.length - 1 && next) {
-      setCurrentCard(0);
-      return;
-    }
-
-    next ? setCurrentCard(currentCard + 1) : setCurrentCard(currentCard - 1);
-  };
 
   return (
     <>
@@ -69,21 +57,21 @@ export default function App() {
           <Card
             key={currentCard}
             id={currentCard}
-            dataFront={cardData.data[currentCard].front}
-            dataBack={cardData.data[currentCard].back}
+            dataFront={shufflable.data[currentCard].front}
+            dataBack={shufflable.data[currentCard].back}
           />
           <div id="card-controls">
-            <button className="button-default" onClick={() => MoveCard(false)}>
+            <button className="button-default" onClick={() => AppUtil.MoveCard(false, currentCard, shufflable, setCurrentCard)}>
               Previous
             </button>
             <p>
-              {currentCard + 1} / {cardData.data.length}
+              {currentCard + 1} / {shufflable.data.length}
             </p>
-            <button className="button-default" onClick={() => MoveCard(true)}>
+            <button className="button-default" onClick={() => AppUtil.MoveCard(true, currentCard, shufflable, setCurrentCard)}>
               Next
             </button>
             <br />
-            <button className="button-default">Shuffle</button>
+            <button className="button-default" onClick={() => {AppUtil.ShuffleCards(shufflable, setCardData); setCurrentCard(0)} }>Shuffle</button>
           </div>
         </div>
       </section>

@@ -12,7 +12,6 @@ interface CardProps {
 
 const ProjectCard: React.FC<CardProps> = (props) => {
   const [rotation, setRotation] = useState<number>(0);
-  console.log(rotation);
 
   return (
     <div className="cardWrapper" onClick={() => setRotation(rotation - 180)}>
