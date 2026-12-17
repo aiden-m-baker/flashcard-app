@@ -68,3 +68,6 @@ dialog::backdrop {
   flex-grow: 1;
   gap: 25px;
 }
+.flex-none {
+  flex: none;
+}

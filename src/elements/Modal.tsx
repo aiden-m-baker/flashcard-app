@@ -30,7 +30,7 @@ const Modal: React.FC<ModalProps> = ({name, isOpen, onClose, children}) => {
         >
             <div className='flex-column'>
                 <div style={{display: 'flex', flexDirection: 'row', gap: '1rem'}}>
-                    <h1>{name}</h1> 
+                    <h1 style={{flexGrow: '1', textAlign: 'left'}}>{name}</h1> 
                     <button onClick={() => onClose()}>Close</button>
                 </div>
                 {isOpen && children}

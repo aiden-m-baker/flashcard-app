@@ -17,7 +17,7 @@ export interface CardData {
     back: string;
   }[];
 }
-const DEFAULT_CARD_DATA: CardData = {
+export const DEFAULT_CARD_DATA: CardData = {
   metadata: {
     name: "Card App",
     cardLayoutVersion: "unknown",
@@ -34,7 +34,6 @@ export default function App() {
     console.log();
     const handleCardDataUpdate = () => {
       const data: string | null = localStorage.getItem(CARD_DATA_KEY);
-      //console.log(data);
       if (!data) {
         console.error("No data in Card Data");
         setCardData(DEFAULT_CARD_DATA);
