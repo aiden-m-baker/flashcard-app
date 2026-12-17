@@ -4,17 +4,10 @@ import "../App.css"
 
 interface CardEditorProps {
     cardData: CardData;
+    onSave: (data: CardData) => void;
 }
 
-interface CardEditor_CardContentProps {
-    front: string;
-    back: string;
-    index: number;
-}
-
-
-
-const CardEditor: React.FC<CardEditorProps> = ({cardData}) => {
+const CardEditor: React.FC<CardEditorProps> = ({cardData, onSave}) => {
     const [copyData, setData] = useState<CardData>(cardData);
     const [editorData, setEditorData] = useState<React.ReactNode>();
     
@@ -94,7 +87,7 @@ const CardEditor: React.FC<CardEditorProps> = ({cardData}) => {
                 {editorData}
             </div>
             <div id='cardEditor_FormSubmit' className='flex-row flex-none' style={{flexDirection: 'row-reverse', paddingBottom: '1rem'}}>
-                <button type='submit' onClick={() => console.log(copyData)}>Save Changes</button>
+                <button type='submit' onClick={() => onSave(copyData)}>Save Changes</button>
             </div>
         </form>
         </>
