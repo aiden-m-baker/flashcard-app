@@ -68,7 +68,7 @@ export default function App() {
               Next
             </button>
             <br />
-            <button className="button-default" onClick={() => AppUtil.ShuffleCards(shufflable, setCardData) }>Shuffle</button>
+            <button className="button-default" onClick={() => {AppUtil.ShuffleCards(shufflable, setCardData); setCurrentCard(0)} }>Shuffle</button>
           </div>
         </div>
       </section>
