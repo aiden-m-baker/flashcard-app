@@ -1,54 +1,35 @@
 import { useState, useEffect } from "react";
+import * as AppUtil from "./helpers/AppUtil";
+import * as DeckUtils from './helpers/DeckUtils';
+import * as Database from './helpers/Database';
 import Card from "./elements/Card";
 import ImportButton from "./elements/ImportButton";
 import PulloutMenu from "./elements/PulloutMenu";
 import CardEditor from "./elements/CardEditor";
 import Modal from "./elements/Modal";
 import "./App.css";
-import * as AppUtil from "./helpers/AppUtil";
-
-export const CARD_DATA_KEY: string = "card_data";
-export interface CardData {
-  metadata: {
-    name: string;
-    cardLayoutVersion: string;
-  };
-  data: {
-    front: string;
-    back: string;
-  }[];
-}
-export const DEFAULT_CARD_DATA: CardData = {
-  metadata: {
-    name: "Card App",
-    cardLayoutVersion: "unknown",
-  },
-  data: [{ front: "Front of card", back: "Back of card" }],
-};
+import { useLiveQuery } from "dexie-react-hooks";
 
 export default function App() {
-  const [cardData, setExportCards] = useState<CardData>(DEFAULT_CARD_DATA);
+  const deck: DeckUtils.Deck = useLiveQuery(() => Database.getDeck("123456"), [], DeckUtils.DEFAULT_DECK) || DeckUtils.DEFAULT_DECK;
+  //const [deck, setCurrentDeck] = useState<DeckUtils.Deck>(DeckUtils.DEFAULT_DECK);
   const [currentCard, setCurrentCard] = useState<number>(0);
-  const [shufflable, setCardData] = useState<CardData>(cardData);
+  const [shufflable, setCardData] = useState<DeckUtils.Deck>(deck);
   const [isCardEditorOpen, setCardEditorOpenState] = useState<boolean>(false);
 
   useEffect(() => {
-    console.log();
-    const handleCardDataUpdate = () => {
-      const data: string | null = localStorage.getItem(CARD_DATA_KEY);
-      if (!data) {
-        console.error("No data in Card Data");
-        setCardData(DEFAULT_CARD_DATA);
-        return;
-      }
+    setCardData(deck);
+  }, [deck]);
 
-      //sets the exportable cards and never touches it again
-      setExportCards(JSON.parse(data));
-      setCardData(JSON.parse(data));
-    };
-    handleCardDataUpdate();
-    window.addEventListener("local-storage-update", handleCardDataUpdate);
-  }, []);
+  const handleImport = (importedDeck: DeckUtils.Deck) => {
+    //setCurrentDeck(importedDeck);
+    setCardData(importedDeck);
+    Database.saveDeck(importedDeck);
+  }
+
+  const handleError = (error: string) => {
+    console.error(error);
+  }
 
   return (
     <>
@@ -56,16 +37,14 @@ export default function App() {
         <div id="card-holder">
           <Card
             key={currentCard}
-            id={currentCard}
-            dataFront={shufflable.data[currentCard].front}
-            dataBack={shufflable.data[currentCard].back}
+            card={shufflable.cards[currentCard]}
           />
           <div id="card-controls">
             <button className="button-default" onClick={() => AppUtil.MoveCard(false, currentCard, shufflable, setCurrentCard)}>
               Previous
             </button>
             <p>
-              {currentCard + 1} / {shufflable.data.length}
+              {currentCard + 1} / {shufflable.cards.length}
             </p>
             <button className="button-default" onClick={() => AppUtil.MoveCard(true, currentCard, shufflable, setCurrentCard)}>
               Next
@@ -78,14 +57,14 @@ export default function App() {
 
       <section id="app-controls">
         <PulloutMenu>
-          <ImportButton />
+          <ImportButton onDeckImported={handleImport} onError={handleError}/>
           <button>Export</button>
           <button onClick={() => setCardEditorOpenState(true)}>Edit</button>
         </PulloutMenu>
       </section>
 
       <Modal name='Card Editor' isOpen={isCardEditorOpen} onClose={() => setCardEditorOpenState(false)}>
-        <CardEditor cardData={structuredClone(shufflable)} setCardData={(newData: CardData) => {setCardData(newData)}} />
+        <CardEditor cardData={structuredClone(shufflable)} setCardData={(newData: DeckUtils.Deck) => {setCardData(newData)}} />
       </Modal>
     </>
   );

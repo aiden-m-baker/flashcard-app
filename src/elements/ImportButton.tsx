@@ -1,59 +1,101 @@
-import { useRef, useState, useEffect } from 'react';
-import type { CardData } from '../App';
-import  { CARD_DATA_KEY } from '../App';
+import { useEffect, useRef, useState } from 'react';
+import JSZip from 'jszip';
+import * as DeckUtils from '../helpers/DeckUtils';
 import "../App.css"
 
+interface ImporterProps {
+  onDeckImported: (importedDeck: DeckUtils.Deck) => void;
+  onError : (error: string) => void;
+}
 
-
-const ImportButton: React.FC = () => {
-  const [jsonData, setJsonData] = useState<CardData | null>(null);
-  const [error, setError] = useState<string>('');
+const ImportButton: React.FC<ImporterProps> = (props) => {
+  const [isProcessing, setIsProcessing] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  useEffect(() => { 
-      if (!jsonData) return;
-      localStorage.setItem(CARD_DATA_KEY, JSON.stringify(jsonData));
-      window.dispatchEvent(new Event('local-storage-update'));
-    }, [jsonData]);
+  useEffect(() => {
+    if (!error) return;
+    props.onError(error);
+  }, [error]);
 
-  // Trigger the hidden file input when the custom button is clicked
   const handleButtonClick = (): void => {
     fileInputRef.current?.click();
   };
-
-  // Read and parse the selected JSON file
-  const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>): Promise<void> => {
+  
+  const handleImport = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
 
+    setIsProcessing(true);
+    setError(null);
+
     try {
-      const text = await file.text();
-      const parsedData: CardData = JSON.parse(text);
-      setJsonData(parsedData);
-      setError('');
-      //console.log(parsedData);
-      //console.log(jsonData);
+      const zip: JSZip = await JSZip.loadAsync(file);
+      const dataFile = zip.file('deck.json');
+      if (!dataFile) {
+        throw new Error('Invalid deck archive: missing deck.json');
+      }
+      const dataText = await dataFile.async('string');
+      const data: DeckUtils.SerializedDeck = JSON.parse(dataText);
+
+      const cards: DeckUtils.Card[] = await Promise.all(
+        data.cards.map(async (card) => {
+          let frontImageBlob: Blob | undefined;
+          let backImageBlob: Blob | undefined;
+
+          if (card.frontImagePath) {
+            const imgFile = zip.file(card.frontImagePath);
+            if (imgFile) {
+              frontImageBlob = await imgFile.async('blob');
+            }
+          }
+
+          if (card.backImagePath) {
+            const imgFile = zip.file(card.backImagePath);
+            if (imgFile) {
+              backImageBlob = await imgFile.async('blob');
+            }
+          }
+
+          return {
+            id: card.id,
+            frontText: card.frontText,
+            backText: card.backText,
+            frontImage: frontImageBlob,
+            backImage: backImageBlob,
+          };
+        })
+      );
+
+      const importedDeck: DeckUtils.Deck = {
+        id: data.id || crypto.randomUUID(),
+        name: data.name || 'Imported Deck',
+        description: data.description,
+        cards: cards,
+      };
+
+      props.onDeckImported(importedDeck);
     } 
-    catch (err) {
-      setError('Invalid JSON file. Please upload a properly formatted .json file. Error details: ' + err);
-      setJsonData(null);
-      console.error(error);
+    catch (e) {
+      console.error(e);
+      setError(e instanceof Error ? e.message : 'Failed to import deck.');
     } 
     finally {
+      setIsProcessing(false);
       event.target.value = '';
     }
   };
 
   return (
     <>
-      <button type="button" onClick={handleButtonClick}>
-        Import{/*jsonData == null ? "Import" : "Parsing..."*/}
+      <button type="button" onClick={handleButtonClick} disabled={isProcessing}>
+        {isProcessing ? 'Importing...' : 'Import Deck'}
       </button>
 
       <input
         type="file"
         ref={fileInputRef}
-        onChange={handleFileChange}
+        onChange={handleImport}
         style={{ display: 'none' }}
       />
     </>

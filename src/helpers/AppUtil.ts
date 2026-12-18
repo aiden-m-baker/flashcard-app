@@ -1,20 +1,20 @@
-import { type CardData } from "../App";
+import * as DeckUtils from './DeckUtils';
 
 //function to move to the next or previous card
 const MoveCard = (
   next: boolean,
   currentCard: number,
-  deck: CardData,
+  deck: DeckUtils.Deck,
   setCurrentCard: React.Dispatch<React.SetStateAction<number>>,
 ) => {
   //prevent from going to negatives
   if (currentCard === 0 && !next) {
-    setCurrentCard(deck.data.length - 1);
+    setCurrentCard(deck.cards.length - 1);
     return;
   }
 
   //prevents from going past the last card
-  if (currentCard === deck.data.length - 1 && next) {
+  if (currentCard === deck.cards.length - 1 && next) {
     setCurrentCard(0);
     return;
   }
@@ -24,17 +24,16 @@ const MoveCard = (
 
 //shuffles card using the Fisher-Yates algorithm
 const ShuffleCards = (
-  deck: CardData,
-  setCardData: React.Dispatch<React.SetStateAction<CardData>>,
+  deck: DeckUtils.Deck,
+  setCardData: React.Dispatch<React.SetStateAction<DeckUtils.Deck>>,
 ) => {
-  let copy = [...deck.data];
+  let copy = [...deck.cards];
   for(let i = copy.length - 1; i > 0; i--){
     const random = Math.floor(Math.random() * (i + 1));
     [copy[i], copy[random]] = [copy[random], copy[i]];
   }
-  console.log(copy);
 
-  setCardData({metadata: deck.metadata, data: copy});
+  setCardData({id: deck.id, name: deck.name, description: deck.description, cards: copy});
 };
 
 export { MoveCard, ShuffleCards };

@@ -1,0 +1,28 @@
+{
+    "id": "123456",
+    "name": "Test",
+    "description": "This is a test deck for testing purposes only :)",
+    "cards": [
+        {
+            "id": "0",
+            "frontText": "This is the front of the card!",
+            "backText": "Now we are on the back of the card!"
+        },
+        {
+            "id": "1",
+            "frontText": "Another card's front...",
+            "backText": "And here's the back!"
+        },
+        {
+            "id": "2",
+            "frontText": "YAAAAAAAAAAH",
+            "backText": "NAAAAAAAAAAAAAAH"
+        },
+        {
+            "id": "3",
+            "frontText": "Image Front",
+            "backText": "MacOS Mojave Background Image",
+            "frontImagePath": "media/background.jpg"
+        }
+    ]
+}
