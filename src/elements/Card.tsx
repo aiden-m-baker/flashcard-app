@@ -13,9 +13,6 @@ const ProjectCard: React.FC<CardProps> = (props) => {
   const frontImgUrl = useBlobUrl(props.card.frontImage);
   const backImgUrl = useBlobUrl(props.card.backImage);
 
-  console.log(props.card);
-  console.log(frontImgUrl);
-
   return (
     <div className="cardWrapper" onClick={() => setRotation(rotation == 180 ? 0 : 180)}>
       <motion.div

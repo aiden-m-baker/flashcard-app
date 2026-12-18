@@ -64,7 +64,7 @@ export default function App() {
       </section>
 
       <Modal name='Card Editor' isOpen={isCardEditorOpen} onClose={() => setCardEditorOpenState(false)}>
-        <CardEditor cardData={structuredClone(shufflable)} setCardData={(newData: DeckUtils.Deck) => {setCardData(newData)}} />
+        <CardEditor deck={structuredClone(shufflable)} updateDeck={(newData: DeckUtils.Deck) => {handleImport(newData)}} />
       </Modal>
     </>
   );
