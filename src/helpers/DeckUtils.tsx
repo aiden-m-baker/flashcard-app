@@ -1,4 +1,6 @@
 export const DECK_VERSION: string = '0.0.1';
+export const VALID_IMAGE_MIME_TYPES: string[] = ['image/png', 'image/jpeg', 'image/gif', 'image/svg+xml', 'image/webp'];
+export const VALID_DECK_MIME_TYPES: string[] = ['application/zip', 'application/x-zip-compressed'];
 
 export interface Card {
   id: string;

@@ -30,6 +30,9 @@ const ImportButton: React.FC<ImporterProps> = (props) => {
     setError(null);
 
     try {
+      if (!DeckUtils.VALID_DECK_MIME_TYPES.includes(file.type)){
+        throw new Error('Invalid file format: file was not a ZIP file');
+      }
       const zip: JSZip = await JSZip.loadAsync(file);
       const dataFile = zip.file('deck.json');
       if (!dataFile) {

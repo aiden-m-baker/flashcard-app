@@ -13,7 +13,6 @@ setData((prev) => {
       throw new Error("Attempted to delete data from non-existent card data!");
     const newData = structuredClone(prev);
     newData.cards.push({ id: '' + prev.cards.length, frontText: "", backText: "" });
-    //(newData)
     return newData;
   });
 };
