@@ -17,19 +17,25 @@ interface CardEditorProps {
 }
 
 const CardEditor: React.FC<CardEditorProps> = (props) => {
+    const [card, setCard] = useState<DeckUtils.Card>(props.card);
     const [isProcessing, setIsProcessing] = useState<boolean>(false);
     const [error, setError] = useState<string | null>(null);
-    const frontImgUrl = useBlobUrl(props.card.frontImage);
-    const backImgUrl = useBlobUrl(props.card.backImage);
+    const frontImgUrl = useBlobUrl(card.frontImage);
+    const backImgUrl = useBlobUrl(card.backImage);
     const frontImgInputRef = useRef<HTMLInputElement | null>(null);
     const backImgInputRef = useRef<HTMLInputElement | null>(null);
+
+    useEffect(() => {
+        props.card.frontImage = card.frontImage;
+        props.card.backImage = card.backImage;
+    }, [card])
 
     useEffect(() => {
         if (!error) return;
         props.onError(error);
     }, [error]);
 
-    const handleImport = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const handleImport = async (event: React.ChangeEvent<HTMLInputElement>): Promise<Blob | undefined> => {
         const file = event.target.files?.[0];
         if (!file) return;
 
@@ -45,10 +51,18 @@ const CardEditor: React.FC<CardEditorProps> = (props) => {
 
             switch (event.target.name){
                 case 'card-front-image':
-                    props.card.frontImage = blob;
+                    setCard((prev) => ({
+                        ...prev,
+                        frontImage: blob,
+                    }))
+                    // props.card.frontImage = blob;
                     break;
                 case 'card-back-image':
-                    props.card.backImage = blob;
+                    setCard((prev) => ({
+                        ...prev,
+                        backImage: blob,
+                    }))
+                    // props.card.backImage = blob;
                     break;
                 default:
                     throw new Error('Invalid input name: input used incorrect name for image upload (application issue, please contact developers regarding issue)');
@@ -66,32 +80,45 @@ const CardEditor: React.FC<CardEditorProps> = (props) => {
     }
 
     return (
-        <div className='flex-column flex-none' style={{gap: '0.5rem', backgroundColor: 'var(--accent-bg)', padding: '0.5rem', borderRadius: '0.5rem'}}>
+        <div className='flex-column flex-none' style={{gap: '1rem', backgroundColor: 'var(--accent-bg)', padding: '1rem', borderRadius: '0.5rem'}}>
+            <div className='flex-row'>
+                <div className='flex-row'>
+                    <b style={{display: 'flex', alignItems: 'center'}}>{props.index + 1}</b>
+                    <button type='button' onClick={() => DeckEditorUtils.handleSwap(props.index, false, props.onUpdate)}>Up</button>
+                    <button type='button' onClick={() => DeckEditorUtils.handleSwap(props.index, true, props.onUpdate)}>Down</button>
+                </div>
+                <button type='button' onClick={() => DeckEditorUtils.handleDelete(props.index, props.onUpdate)}>Delete</button>
+            </div>
             <div className='flex-row'>
                 <div className='flex-row' style={{flex: '1'}}>
-                    <label htmlFor={'card-front-text-' + props.index}>Front:</label>
-                    <input type='text' key={'card-front-text-' + props.index} name={'card-front-text'} id={'card-front-text-' + props.index} value={props.card.frontText} placeholder='Enter text for front of card here' style={{flex: 1}} onChange={(e) => DeckEditorUtils.handleChange(e, props.onUpdate, props.index)}/> 
+                    <div className='flex-column' style={{flexDirection: 'column-reverse', alignItems: 'flex-start', gap: '0.5rem'}}>
+                        <label htmlFor={'card-front-text-' + props.index}>Front</label>
+                        <input type='text' key={'card-front-text-' + props.index} name={'card-front-text'} id={'card-front-text-' + props.index} value={card.frontText} placeholder='Enter text for front of card here' style={{flex: '1', alignSelf: 'stretch'}} onChange={(e) => DeckEditorUtils.handleChange(e, props.onUpdate, props.index)}/> 
+                    </div>
                     
                     <button type='button' onClick={() => {frontImgInputRef.current?.click();}} style={{width: '8rem', height: '4.5rem'}}>
                         {frontImgUrl !== undefined ? 
-                        (<img src={frontImgUrl} alt={props.card.frontText} style={{maxWidth: '100%', maxHeight: '100%', objectFit: 'contain'}}/>) : 
+                        (<img src={frontImgUrl} alt={card.frontText} style={{maxWidth: '100%', maxHeight: '100%', objectFit: 'contain'}}/>) : 
                         (<p>Upload Image</p>)}
                     </button>
+                    <button type='button' onClick={() => {setCard((prev) => ({...prev, frontImage: undefined}))}}>Delete</button>
                     <input type="file" name={'card-front-image'} ref={frontImgInputRef} onChange={handleImport} accept='image/*' style={{ display: 'none' }}/>
                 </div>
                 <div className='flex-row' style={{flex: '1'}}>
-                    <label htmlFor={'card-back-text-' + props.index}>Back:</label>
-                    <input type='text' key={'card-back-text-' + props.index} name={'card-back-text'} id={'card-back-text-' + props.index} value={props.card.backText} placeholder='Enter text for back of card here' style={{flex: 1}} onChange={(e) => DeckEditorUtils.handleChange(e, props.onUpdate, props.index)}/>
+                    <div className='flex-column' style={{flexDirection: 'column-reverse', alignItems: 'flex-start', gap: '0.5rem'}}>
+                        <label htmlFor={'card-back-text-' + props.index}>Back</label>
+                        <input type='text' key={'card-back-text-' + props.index} name={'card-back-text'} id={'card-back-text-' + props.index} value={card.backText} placeholder='Enter text for back of card here' style={{flex: '1', alignSelf: 'stretch'}} onChange={(e) => DeckEditorUtils.handleChange(e, props.onUpdate, props.index)}/>
+                    </div>
                     
-                    <button type='button' onClick={() => {backImgInputRef.current?.click();}} style={{width: '8rem', height: '4rem'}}>
+                    <button type='button' onClick={() => {backImgInputRef.current?.click();}} style={{width: '8rem', height: '4.5rem'}}>
                         {backImgUrl !== undefined ? 
-                        (<img src={backImgUrl} alt={props.card.backText} style={{maxWidth: '100%', maxHeight: '100%', objectFit: 'contain'}}/>) : 
+                        (<img src={backImgUrl} alt={card.backText} style={{maxWidth: '100%', maxHeight: '100%', objectFit: 'contain'}}/>) : 
                         (<p>Upload Image</p>)}
                     </button>
+                    <button type='button' onClick={() => {setCard((prev) => ({...prev, backImage: undefined}))}}>Delete</button>
                     <input type="file" name={'card-back-image'} ref={backImgInputRef} onChange={handleImport} accept='image/*' style={{ display: 'none' }}/>
                 </div>
             </div>
-            <button type='button' onClick={() => DeckEditorUtils.handleDelete(props.index, props.onUpdate)}>Delete</button>
         </div>
     );
 }

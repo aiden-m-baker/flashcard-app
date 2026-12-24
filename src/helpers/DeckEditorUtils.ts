@@ -39,6 +39,24 @@ const handleChange = (e: React.ChangeEvent<HTMLInputElement>, setData: React.Dis
     return newData;
   });
 };
+const handleSwap = (indexToChange: number, swapWithNext: boolean, setData: React.Dispatch<React.SetStateAction<DeckData.Deck>>) => {
+  setData((prev) => {
+    if (!prev)
+      throw new Error("Attempted to delete data from non-existent card data!");
+    const newData = structuredClone(prev);
+    if (swapWithNext) {
+      if (indexToChange >= newData.cards.length - 1) return newData;
+      newData.cards[indexToChange] = prev.cards[indexToChange + 1];
+      newData.cards[indexToChange + 1] = prev.cards[indexToChange];
+    }
+    else {
+      if (indexToChange <= 0) return newData;
+      newData.cards[indexToChange] = prev.cards[indexToChange - 1];
+      newData.cards[indexToChange - 1] = prev.cards[indexToChange];
+    }
+    return newData;
+  });
+}
 
 const handleSave = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>, copyData: DeckData.Deck, setCardData: (data: DeckData.Deck) => void) => {
   for (let i = 0; i < copyData.cards.length; i++) {
@@ -57,4 +75,6 @@ const handleSave = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>, copyData
   setCardData(copyData);
 };
 
-export { handleDelete, handleAdd, handleChange, handleSave };
+
+
+export { handleDelete, handleAdd, handleChange, handleSwap, handleSave };

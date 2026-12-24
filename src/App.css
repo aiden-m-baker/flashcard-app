@@ -60,13 +60,13 @@ dialog::backdrop {
   display: flex;
   flex-direction: row;
   flex-grow: 1;
-  gap: 25px;
+  gap: 1rem;
 }
 .flex-column {
   display: flex;
   flex-direction: column;
   flex-grow: 1;
-  gap: 25px;
+  gap: 1rem;
 }
 .flex-none {
   flex: none;
