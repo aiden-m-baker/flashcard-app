@@ -5,7 +5,7 @@ import * as Database from './helpers/Database';
 import Card from "./elements/Card";
 import ImportButton from "./elements/ImportButton";
 import PulloutMenu from "./elements/PulloutMenu";
-import CardEditor from "./elements/CardEditor";
+import DeckEditor from "./elements/DeckEditor";
 import Modal from "./elements/Modal";
 import "./App.css";
 import { useLiveQuery } from "dexie-react-hooks";
@@ -64,7 +64,7 @@ export default function App() {
       </section>
 
       <Modal name='Card Editor' isOpen={isCardEditorOpen} onClose={() => setCardEditorOpenState(false)}>
-        <CardEditor deck={structuredClone(shufflable)} updateDeck={(newData: DeckUtils.Deck) => {handleImport(newData)}} />
+        <DeckEditor deck={structuredClone(shufflable)} updateDeck={(newData: DeckUtils.Deck) => {handleImport(newData)}} />
       </Modal>
     </>
   );

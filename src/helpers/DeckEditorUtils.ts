@@ -1,23 +1,23 @@
-import type { CardData } from '../App';
+import * as DeckData from './DeckUtils';
 
-const handleDelete = (index: number, setData: React.Dispatch<React.SetStateAction<CardData>>) => {
+const handleDelete = (index: number, setData: React.Dispatch<React.SetStateAction<DeckData.Deck>>) => {
   setData((prev) => {
     const newData = structuredClone(prev);
-    newData.data = newData.data.filter((_, i) => i !== index);
+    newData.cards = newData.cards.filter((_, i) => i !== index);
     return newData;
   });
 };
-const handleAdd = (setData: React.Dispatch<React.SetStateAction<CardData>>) => {
+const handleAdd = (setData: React.Dispatch<React.SetStateAction<DeckData.Deck>>) => {
 setData((prev) => {
     if (!prev)
       throw new Error("Attempted to delete data from non-existent card data!");
     const newData = structuredClone(prev);
-    newData.data.push({ front: "", back: "" });
+    newData.cards.push({ id: '' + prev.cards.length, frontText: "", backText: "" });
     //(newData)
     return newData;
   });
 };
-const handleChange = (e: React.ChangeEvent<HTMLInputElement>, setData: React.Dispatch<React.SetStateAction<CardData>>, index?: number) => {
+const handleChange = (e: React.ChangeEvent<HTMLInputElement>, setData: React.Dispatch<React.SetStateAction<DeckData.Deck>>, index?: number) => {
   const cardPart: string = e.target.name;
   const data: string = e.target.value;
   setData((prev) => {
@@ -25,27 +25,27 @@ const handleChange = (e: React.ChangeEvent<HTMLInputElement>, setData: React.Dis
       throw new Error("Attempted to delete data from non-existent card data!");
     const newData = structuredClone(prev);
     switch (cardPart) {
-      case "cardName":
-        newData.metadata.name = data;
+      case "deck-name":
+        newData.name = data;
         break;
-      case "cardFront":
+      case "card-front-text":
         if (index == null) break;
-        newData.data[index].front = data;
+        newData.cards[index].frontText = data;
         break;
-      case "cardBack":
+      case "card-back-text":
         if (index == null) break;
-        newData.data[index].back = data;
+        newData.cards[index].backText = data;
         break;
     }
     return newData;
   });
 };
 
-const handleSave = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>, copyData: CardData, setCardData: (data: CardData) => void) => {
-  for (let i = 0; i < copyData.data.length; i++) {
+const handleSave = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>, copyData: DeckData.Deck, setCardData: (data: DeckData.Deck) => void) => {
+  for (let i = 0; i < copyData.cards.length; i++) {
     if (
-      copyData.data[i].front.trim() === "" ||
-      copyData.data[i].back.trim() === ""
+      copyData.cards[i].frontText.trim() === "" ||
+      copyData.cards[i].backText.trim() === ""
     ) {
       e.preventDefault();
       const emptyWarning = document.getElementById("empty_warning");
