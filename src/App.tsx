@@ -12,7 +12,6 @@ import { useLiveQuery } from "dexie-react-hooks";
 
 export default function App() {
   const deck: DeckUtils.Deck = useLiveQuery(() => Database.getDeck("123456"), [], DeckUtils.DEFAULT_DECK) || DeckUtils.DEFAULT_DECK;
-  //const [deck, setCurrentDeck] = useState<DeckUtils.Deck>(DeckUtils.DEFAULT_DECK);
   const [currentCard, setCurrentCard] = useState<number>(0);
   const [shufflable, setCardData] = useState<DeckUtils.Deck>(deck);
   const [isCardEditorOpen, setCardEditorOpenState] = useState<boolean>(false);
@@ -64,7 +63,7 @@ export default function App() {
       </section>
 
       <Modal name='Card Editor' isOpen={isCardEditorOpen} onClose={() => setCardEditorOpenState(false)}>
-        <DeckEditor deck={structuredClone(shufflable)} updateDeck={(newData: DeckUtils.Deck) => {handleImport(newData)}} />
+        <DeckEditor deck={structuredClone(deck)} updateDeck={(newData: DeckUtils.Deck) => {handleImport(newData)}} />
       </Modal>
     </>
   );
