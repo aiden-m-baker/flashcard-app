@@ -59,7 +59,7 @@ const ExportButton: React.FC<ExporterProps> = (props) => {
       const zipBlobUrl = URL.createObjectURL(zipBlob);
       const a = document.createElement("a");
       a.href = zipBlobUrl;
-      a.download = `${props.deckToExport.name}.zip`
+      a.download = `${props.deckToExport.name}@FLASHCARDAPP.zip`
       a.click();
       URL.revokeObjectURL(zipBlobUrl);
     } 
