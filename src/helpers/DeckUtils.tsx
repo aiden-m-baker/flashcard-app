@@ -24,7 +24,7 @@ export interface Deck {
 }
 
 export interface SerializedDeck {
-  version: number;
+  version: string;
   id: string;
   name: string;
   description?: string;
@@ -32,9 +32,8 @@ export interface SerializedDeck {
 }
 
 export const DEFAULT_DECK: Deck = {
-    id: '',
-    name: '',
-    description: '',
+    id: '0',
+    name: 'Default',
     cards: [
       {id: '', frontText: 'No Deck Loaded', backText: 'Load a Deck using Settings > Import :)'}
     ]

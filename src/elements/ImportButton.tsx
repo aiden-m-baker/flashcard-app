@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { fileTypeFromBuffer, type FileTypeResult } from 'file-type';
 import JSZip from 'jszip';
 import * as DeckUtils from '../helpers/DeckUtils';
 import "../App.css"
@@ -49,14 +50,18 @@ const ImportButton: React.FC<ImporterProps> = (props) => {
           if (card.frontImagePath) {
             const imgFile = zip.file(card.frontImagePath);
             if (imgFile) {
-              frontImageBlob = await imgFile.async('blob');
+              const type = await fileTypeFromBuffer(await imgFile.async("uint8array"));
+              if (!type) throw new Error('Image upload error: image has no type');
+              frontImageBlob = new Blob([await imgFile.async('blob')], { type: type.mime });
             }
           }
 
           if (card.backImagePath) {
             const imgFile = zip.file(card.backImagePath);
             if (imgFile) {
-              backImageBlob = await imgFile.async('blob');
+              const type = await fileTypeFromBuffer(await imgFile.async("uint8array"));
+              if (!type) throw new Error('Image upload error: image has no type');
+              backImageBlob = new Blob([await imgFile.async('blob')], { type: type.mime });
             }
           }
 
