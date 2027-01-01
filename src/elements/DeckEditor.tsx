@@ -13,6 +13,7 @@ const DeckEditor: React.FC<DeckEditorProps> = ({deck, updateDeck}) => {
     const [copyData, setData] = useState<DeckUtils.Deck>(deck);
     const [editorData, setEditorData] = useState<React.ReactNode>();
 
+    //loads up the editable data
     useEffect(() => {
         setEditorData(() => {
             return (
@@ -23,7 +24,14 @@ const DeckEditor: React.FC<DeckEditorProps> = ({deck, updateDeck}) => {
                 </div>
             );
         })
-    }, [copyData])
+    }, [copyData]);
+
+    useEffect(() => {
+        const emptyWarning = document.getElementById("empty_warning");
+        if(emptyWarning){
+            emptyWarning.innerText = "";
+        }
+    }, [editorData]);
 
     return (
         <>

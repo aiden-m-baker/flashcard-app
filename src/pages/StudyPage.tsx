@@ -8,7 +8,7 @@ import ImportButton from "../elements/ImportButton";
 import PulloutMenu from "../elements/PulloutMenu";
 import DeckEditor from "../elements/DeckEditor";
 import Modal from "../elements/Modal";
-import "./StudyPage.css";
+import "../App.css";
 import { useLiveQuery } from "dexie-react-hooks";
 import ExportButton from "../elements/ExportButton";
 
@@ -52,7 +52,13 @@ export default function StudyPage() {
             <br />
             <button className="button-default" onClick={() => {AppUtil.ShuffleCards(shufflable, setCardData); setCurrentCard(0); }}>Shuffle</button>
             <br />
-            <button className="button-default" onClick={() => navigate("/test")}>Test</button>
+            <button className="button-default" onClick={() =>{ 
+                if(deck.cards.length < 4){
+                    alert("You need at least 4 cards to take a test");
+                    return;
+                }
+                navigate("/test");
+                }}>Test</button>
           </div>
         </div>
       </section>
